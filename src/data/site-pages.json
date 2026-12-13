@@ -1,0 +1,7 @@
+[
+  { "slug": "", "label": "Overview", "title": "The Strip, in a starring role.", "description": "A proposed visitor guide for Planet Hollywood Las Vegas Resort & Casino." },
+  { "slug": "stay", "label": "Stay & arrival", "title": "A clear start to your stay.", "description": "Check-in, check-out, and what the listing confirms about a stay." },
+  { "slug": "resort", "label": "Amenities", "title": "The resort, at a glance.", "description": "The services and amenities listed on Google Maps." },
+  { "slug": "photos", "label": "Photos", "title": "A look from the listing.", "description": "A small selection of photographs surfaced on Google Maps." },
+  { "slug": "visit", "label": "Location & contact", "title": "Find your way to the Strip.", "description": "The verified address, phone number, and guest times." }
+]

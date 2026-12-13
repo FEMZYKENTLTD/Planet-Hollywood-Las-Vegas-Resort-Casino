@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Planet Hollywood Las Vegas — proposed visitor guide</title>
+  <desc id="desc">An independently designed visitor guide concept by KERIFEM DIGITAL VENTURES.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171316"/><stop offset="1" stop-color="#311922"/></linearGradient>
+    <radialGradient id="glow" cx="83%" cy="45%" r="58%"><stop stop-color="#a83b43" stop-opacity=".68"/><stop offset="1" stop-color="#171316" stop-opacity="0"/></radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#c7a779" stop-opacity="0"/><stop offset=".5" stop-color="#d5ba8a"/><stop offset="1" stop-color="#c7a779" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <circle cx="950" cy="310" r="210" fill="none" stroke="#d5ba8a" stroke-opacity=".35" stroke-width="1"/>
+  <circle cx="950" cy="310" r="170" fill="none" stroke="#d5ba8a" stroke-opacity=".22" stroke-width="1"/>
+  <path d="M815 455 950 172l135 283" fill="none" stroke="#e0c597" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M760 490h380" stroke="url(#line)" stroke-width="2"/>
+  <text x="88" y="102" fill="#d9bd8d" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">KERIFEM DIGITAL VENTURES · PROPOSED CONCEPT</text>
+  <text x="84" y="270" fill="#f5f1ea" font-family="Georgia,serif" font-size="76">Planet Hollywood</text>
+  <text x="90" y="356" fill="#f5f1ea" font-family="Georgia,serif" font-size="62" font-style="italic">Las Vegas</text>
+  <text x="92" y="430" fill="#c9bdb4" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">RESORT &amp; CASINO · VISITOR GUIDE</text>
+  <text x="92" y="548" fill="#a99c93" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">INDEPENDENTLY PREPARED · NOT AN OFFICIAL HOTEL WEBSITE</text>
+</svg>

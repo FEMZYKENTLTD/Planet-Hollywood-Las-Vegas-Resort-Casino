@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://femzykentltd.github.io/Planet-Hollywood-Las-Vegas-Resort-Casino/sitemap.xml
