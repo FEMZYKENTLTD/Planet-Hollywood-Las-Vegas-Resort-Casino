@@ -51,9 +51,11 @@ The production files are written to `dist/`. Netlify and Vercel use the regular 
 
 ### GitHub Pages (preferred)
 
-The workflow in `.github/workflows/deploy-pages.yml` builds and publishes `dist/` on pushes to `main` and `arena/**`, or by manual dispatch. It uses GitHub's Pages deployment actions; no secrets or paid services are required. GitHub Pages must be allowed for the repository. After deployment, verify the Actions run and the URL above.
+The workflow in `.github/workflows/deploy-pages.yml` is configured to build and publish `dist/` on pushes to `main`, or by manual dispatch. It uses GitHub's Pages deployment actions; no secrets or paid services are required. The `build:pages` script uses this repository's current project path.
 
-The `build:pages` script uses this repository's current project path. If the repository is renamed or a custom domain is configured, update the Vite base path, each HTML canonical/Open Graph URL, `public/sitemap.xml`, and `public/robots.txt` together.
+**Current deployment status:** the source branch is pushed, but GitHub Pages is not yet live. The first Actions run completed the build and failed at **Configure Pages**. The GitHub API denied the attempt to enable Pages (`403 Resource not accessible by integration`). A repository admin must enable **Settings → Pages → Build and deployment → GitHub Actions**, then rerun the workflow (or merge this branch to `main`). The run is [here](https://github.com/FEMZYKENTLTD/Planet-Hollywood-Las-Vegas-Resort-Casino/actions/runs/49103619482). No Vercel project exists for this site, so none was created; Netlify configuration is included but not deployed.
+
+After Pages is enabled, verify the successful Actions run and the intended URL above. If the repository is renamed or a custom domain is configured, update the Vite base path, each HTML canonical/Open Graph URL, `public/sitemap.xml`, and `public/robots.txt` together.
 
 ### Netlify
 
