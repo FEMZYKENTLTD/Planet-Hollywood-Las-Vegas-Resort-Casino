@@ -9,25 +9,52 @@ type PhotoFrameProps = {
   className?: string;
   loading?: 'eager' | 'lazy';
   priority?: boolean;
+  sizes?: string;
 };
 
-export function PhotoFrame({ photo, className = '', loading = 'lazy', priority = false }: PhotoFrameProps) {
-  const [failed, setFailed] = useState(false);
+type ImageState = 'responsive' | 'original' | 'failed';
+
+export function PhotoFrame({
+  photo,
+  className = '',
+  loading = 'lazy',
+  priority = false,
+  sizes = '(max-width: 700px) 100vw, 50vw',
+}: PhotoFrameProps) {
+  const [imageState, setImageState] = useState<ImageState>('responsive');
+  const [loaded, setLoaded] = useState(false);
+  const imageSrc = imageState === 'responsive' ? photo.src : photo.fallbackSrc;
+
+  const handleImageError = () => {
+    setLoaded(false);
+    if (imageState === 'responsive' && photo.fallbackSrc) {
+      setImageState('original');
+      return;
+    }
+    setImageState('failed');
+  };
 
   return (
     <figure className={`photo-frame ${className}`}>
-      {!failed ? (
+      {imageState !== 'failed' ? (
         <img
-          src={photo.src}
+          key={`${photo.id}-${imageState}`}
+          src={imageSrc}
+          srcSet={imageState === 'responsive' ? photo.srcSet : undefined}
+          sizes={sizes}
           alt={photo.alt}
-          loading={loading}
+          className={loaded ? 'is-loaded' : ''}
+          loading={priority ? 'eager' : loading}
           fetchPriority={priority ? 'high' : 'auto'}
-          onError={() => setFailed(true)}
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={handleImageError}
         />
       ) : (
         <div className="photo-fallback" role="img" aria-label={photo.alt}>
-          <ImageIcon aria-hidden="true" />
-          <span>Photo preview unavailable</span>
+          <span className="photo-fallback-mark"><ImageIcon aria-hidden="true" /></span>
+          <strong>Photo hosted by Google Maps</strong>
+          <span>Open the listing below to view it</span>
         </div>
       )}
       <figcaption className="photo-credit">

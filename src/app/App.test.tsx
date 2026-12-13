@@ -71,6 +71,13 @@ describe('visitor guide pages', () => {
     expect(within(main).getAllByRole('link', { name: /open the google maps listing that supplied this photo/i })).toHaveLength(4);
   });
 
+  it('uses a Google Maps directions URL that resolves to the exact listing and address', () => {
+    const directions = new URL(business.mapsDirections);
+    expect(directions.hostname).toBe('www.google.com');
+    expect(directions.pathname).toBe('/maps/dir/');
+    expect(directions.searchParams.get('destination')).toBe(`${business.name}, ${business.address}`);
+  });
+
   it('states that general opening hours were not shown and provides arrival times', () => {
     window.history.replaceState({}, '', '/visit/');
     render(<App />);

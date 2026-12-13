@@ -36,12 +36,15 @@
 }
 
 .photo-frame { position: relative; display: block; min-height: 160px; margin: 0; overflow: hidden; background: radial-gradient(ellipse at 74% 35%, #82535a 0, #3d2b30 40%, #231d20 100%); }
-.photo-frame > img { width: 100%; height: 100%; object-fit: cover; }
+.photo-frame > img { width: 100%; height: 100%; opacity: 0; object-fit: cover; transition: opacity .4s ease; }
+.photo-frame > img.is-loaded { opacity: 1; }
 .photo-credit { position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; display: flex; min-height: 37px; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 13px; color: rgba(251, 249, 245, .82); background: linear-gradient(0deg, rgba(23, 19, 22, .82), rgba(23, 19, 22, .26)); font-size: 8px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .photo-credit > a { display: inline-flex; align-items: center; gap: 3px; color: var(--brass-light); white-space: nowrap; }
 .photo-credit > a:hover { color: white; }
-.photo-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; color: rgba(245, 241, 234, .76); background: radial-gradient(ellipse at 70% 32%, #80515a 0, #3d2b30 48%, #231d20 100%); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
-.photo-fallback svg { color: var(--brass-light); }
+.photo-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 11px; padding: 26px; color: rgba(245, 241, 234, .72); background: radial-gradient(ellipse at 70% 32%, #80515a 0, #3d2b30 48%, #231d20 100%); text-align: center; }
+.photo-fallback-mark { display: grid; width: 45px; height: 45px; place-items: center; border: 1px solid rgba(223, 199, 153, .65); border-radius: 50%; color: var(--brass-light); }
+.photo-fallback strong { color: var(--paper-light); font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.photo-fallback > span:last-child { font-size: 10px; letter-spacing: .04em; }
 
 .page-container { width: min(var(--page-width), calc(100% - 96px)); margin-inline: auto; }
 .section-pad { padding-block: clamp(78px, 10vw, 142px); }

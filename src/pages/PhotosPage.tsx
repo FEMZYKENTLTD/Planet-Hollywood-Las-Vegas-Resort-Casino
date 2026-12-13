@@ -27,6 +27,7 @@ export function PhotosPage() {
               className={`gallery-photo gallery-photo--${index + 1}`}
               priority={index === 0}
               loading={index === 0 ? 'eager' : 'lazy'}
+              sizes={index === 0 ? '(max-width: 700px) 100vw, 70vw' : '(max-width: 700px) 50vw, 35vw'}
             />
           ))}
         </div>

@@ -5,7 +5,7 @@ export const business = {
   phoneDisplay: '(866) 919-7472',
   phoneHref: 'tel:+18669197472',
   mapsListing: 'https://maps.app.goo.gl/9HFfdGG4ahaVFjTg6',
-  mapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=3667%20Las%20Vegas%20Blvd%20S%2C%20Las%20Vegas%2C%20NV%2089109',
+  mapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=Planet+Hollywood+Las+Vegas+Resort+%26+Casino%2C+3667+Las+Vegas+Blvd+S%2C+Las+Vegas%2C+NV+89109',
   officialWebsite: 'https://www.caesars.com/planet-hollywood',
   checkIn: '4:00 PM',
   checkOut: '11:00 AM',
@@ -46,25 +46,60 @@ export const amenities: Amenity[] = [
 
 const imageBase = 'https://lh3.googleusercontent.com/grass-cs/';
 
+type ListingPhotoSource = {
+  id: string;
+  token: string;
+  aspectRatio: number;
+  crop?: string;
+  fallbackSuffix: string;
+  alt: string;
+};
+
+function listingPhoto(source: ListingPhotoSource) {
+  const urlForWidth = (width: number) => {
+    const height = Math.round(width / source.aspectRatio);
+    return `${imageBase}${source.token}=w${width}-h${height}-k-no${source.crop ?? ''}`;
+  };
+  const sizes = [480, 960, 1440];
+
+  return {
+    id: source.id,
+    src: urlForWidth(1440),
+    srcSet: sizes.map((width) => `${urlForWidth(width)} ${width}w`).join(', '),
+    fallbackSrc: `${imageBase}${source.token}${source.fallbackSuffix}`,
+    alt: source.alt,
+  } as const;
+}
+
 export const listingPhotos = [
-  {
+  listingPhoto({
     id: 'listing-cover',
-    src: `${imageBase}AABkmLfjmzOQAKeTSzD7P2Q3gB6pTPIDkzZZdcL031WSVqwLgozBRTqO4rvXwW9rmv9MnEnXs9UbkjSQnQdoGiSZyFmHGfEUSfgQRqfsfmh7pb4lrV76B2jRzZrZSOrQhY996RXkGPBsFjNY11Hh=w408-h275-k-no`,
+    token: 'AABkmLfjmzOQAKeTSzD7P2Q3gB6pTPIDkzZZdcL031WSVqwLgozBRTqO4rvXwW9rmv9MnEnXs9UbkjSQnQdoGiSZyFmHGfEUSfgQRqfsfmh7pb4lrV76B2jRzZrZSOrQhY996RXkGPBsFjNY11Hh',
+    aspectRatio: 408 / 275,
+    fallbackSuffix: '=w408-h275-k-no',
     alt: 'Photo preview displayed with the Google Maps listing for Planet Hollywood Las Vegas Resort & Casino',
-  },
-  {
+  }),
+  listingPhoto({
     id: 'listing-photo-one',
-    src: `${imageBase}AABkmLeLPiWCDIsZm87izcENF4KrpFdgNNGa7Fzh463gBQQiS_jfYmudyMXMRCPofayf59eEvM0obouFOhe5mLd-A6vUeil9ratahYVqln1JhHBgrPEW7J943NBP8_NASQXiL7diVuEk=w114-h120-k-no-pi-0.11254019-ya0-ro0-fo100`,
+    token: 'AABkmLeLPiWCDIsZm87izcENF4KrpFdgNNGa7Fzh463gBQQiS_jfYmudyMXMRCPofayf59eEvM0obouFOhe5mLd-A6vUeil9ratahYVqln1JhHBgrPEW7J943NBP8_NASQXiL7diVuEk',
+    aspectRatio: 114 / 120,
+    crop: '-pi-0.11254019-ya0-ro0-fo100',
+    fallbackSuffix: '=w114-h120-k-no-pi-0.11254019-ya0-ro0-fo100',
     alt: 'Photo from the Google Maps photo gallery for Planet Hollywood Las Vegas Resort & Casino',
-  },
-  {
+  }),
+  listingPhoto({
     id: 'listing-photo-two',
-    src: `${imageBase}AABkmLfnNz9LifpMrJAGYDDPDVdyMgpvp-iQe28ZARJuMoO9nN8ZiY9RvqbdzKmv3bvue15oefBBESIeeeLDARfa0fKg-3MtqG7b5Msa3h2IFxB6khtUN6ohP7h3saFIzW-vKnqg2B68=w114-h120-k-no-pi-21.726076-ya272-ro-0-fo100`,
+    token: 'AABkmLfnNz9LifpMrJAGYDDPDVdyMgpvp-iQe28ZARJuMoO9nN8ZiY9RvqbdzKmv3bvue15oefBBESIeeeLDARfa0fKg-3MtqG7b5Msa3h2IFxB6khtUN6ohP7h3saFIzW-vKnqg2B68',
+    aspectRatio: 114 / 120,
+    crop: '-pi-21.726076-ya272-ro-0-fo100',
+    fallbackSuffix: '=w114-h120-k-no-pi-21.726076-ya272-ro-0-fo100',
     alt: 'Photo from the Google Maps photo gallery for Planet Hollywood Las Vegas Resort & Casino',
-  },
-  {
+  }),
+  listingPhoto({
     id: 'listing-photo-three',
-    src: `${imageBase}AABkmLd0GMHgaeMS9r8dVT9EBfbq3NiyDBrqk1oZnSVpvb_wSRWXcwUfSwH9ghozfliTYLEBbMcpCO1G_fiHnqL9s1-bDfvMO1YJoBYj2ZTol9jXZuudaS4koXIVJNRK6O956E4reau2Tg=w160-h120-k-no`,
+    token: 'AABkmLd0GMHgaeMS9r8dVT9EBfbq3NiyDBrqk1oZnSVpvb_wSRWXcwUfSwH9ghozfliTYLEBbMcpCO1G_fiHnqL9s1-bDfvMO1YJoBYj2ZTol9jXZuudaS4koXIVJNRK6O956E4reau2Tg',
+    aspectRatio: 160 / 120,
+    fallbackSuffix: '=w160-h120-k-no',
     alt: 'Photo from the Google Maps photo gallery for Planet Hollywood Las Vegas Resort & Casino',
-  },
+  }),
 ] as const;

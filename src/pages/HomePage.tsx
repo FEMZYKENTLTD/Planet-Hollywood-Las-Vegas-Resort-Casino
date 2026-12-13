@@ -8,7 +8,7 @@ export function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <PhotoFrame photo={listingPhotos[0]} className="home-hero-photo" loading="eager" priority />
+        <PhotoFrame photo={listingPhotos[0]} className="home-hero-photo" loading="eager" priority sizes="100vw" />
         <div className="home-hero-shade" aria-hidden="true" />
         <div className="home-hero-content page-container">
           <Reveal className="home-hero-copy">

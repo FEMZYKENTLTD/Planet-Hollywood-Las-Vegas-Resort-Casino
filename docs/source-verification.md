@@ -58,7 +58,9 @@ No room inventory, price, opening schedule, current amenity availability, packag
 
 ## Photos
 
-The fetched Maps listing exposed a cover-photo URL and three photo-thumbnail URLs. The Photos page uses those listing-served image URLs, includes source labeling, and links visitors back to the listing. It does not rehost, retouch, or describe the images as particular room types or amenities. Image rights remain with their respective owners; for a public commercial launch, request permission or replace these with licensed/approved property photography.
+The fetched Maps listing exposed a cover-photo URL and three photo-thumbnail URLs. The Photos page uses those listing-served image URLs, requests responsive Google CDN renditions for larger screens, and retries the exact thumbnail URL returned by Maps if a rendition fails. If both requests fail, it shows a labeled fallback and a working link back to the listing rather than a broken-image icon. It does not rehost, retouch, or describe the images as particular room types or amenities. Image rights remain with their respective owners; for a public commercial launch, request permission or replace these with licensed/approved property photography.
+
+The directions action uses the exact listing name plus the verified address in a Google Maps directions URL. The URL was opened and its resolved Maps page identified the destination as Planet Hollywood Las Vegas Resort & Casino.
 
 ## Facts intentionally not used
 
